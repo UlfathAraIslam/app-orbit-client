@@ -1,11 +1,12 @@
-import React, { useContext } from "react";
+import React from "react";
 import { NavLink, Link } from "react-router";
 
 import { FaUserCircle } from "react-icons/fa";
-import { AuthContext } from "../../../contexts/AuthContext/AuthContext";
+import useAuth from "../../../hooks/useAuth";
+
 
 const Navbar = () => {
-  const { user, logout } = useContext(AuthContext);
+  const { user, logout } = useAuth();
 
   const handleLogout = () => {
     logout()

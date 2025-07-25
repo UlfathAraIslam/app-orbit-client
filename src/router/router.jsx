@@ -5,6 +5,9 @@ import AuthLayout from "../layouts/AuthLayout";
 import Login from "../pages/Authentication/Login/Login";
 import Register from "../pages/Authentication/Register/Register";
 import Error from "../pages/Error/Error";
+import DashboardLayout from "../layouts/DashboardLayout";
+import PrivateRoute from "../routes/PrivateRoute";
+import MyProfile from "../pages/Dashboard/MyProfile/MyProfile";
 
 
 export const router = createBrowserRouter([
@@ -31,6 +34,19 @@ export const router = createBrowserRouter([
         Component: Register,
       }
     ]
+  },
+  {
+    path:'/dashboard',
+    element:<PrivateRoute>
+      <DashboardLayout></DashboardLayout>
+    </PrivateRoute>,
+    children:[
+      {
+        path:'myProfile',
+        Component:MyProfile,
+      }
+    ]
+
   },
   {
     path:'*',
