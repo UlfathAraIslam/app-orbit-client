@@ -10,6 +10,7 @@ import PrivateRoute from "../routes/PrivateRoute";
 import MyProfile from "../pages/Dashboard/MyProfile/MyProfile";
 import AddProduct from "../pages/Dashboard/AddProduct/AddProduct";
 import MyProducts from "../pages/Dashboard/MyProducts/MyProducts";
+import Products from "../pages/Products/Products";
 
 
 export const router = createBrowserRouter([
@@ -20,7 +21,11 @@ export const router = createBrowserRouter([
       {
         index:true,
         Component:Home
-      }
+      },
+      {
+        path:'/products',
+        Component:Products
+      },
     ]
   },
   {
