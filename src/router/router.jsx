@@ -8,6 +8,7 @@ import Error from "../pages/Error/Error";
 import DashboardLayout from "../layouts/DashboardLayout";
 import PrivateRoute from "../routes/PrivateRoute";
 import MyProfile from "../pages/Dashboard/MyProfile/MyProfile";
+import AddProduct from "../pages/Dashboard/AddProduct/AddProduct";
 
 
 export const router = createBrowserRouter([
@@ -44,6 +45,10 @@ export const router = createBrowserRouter([
       {
         path:'myProfile',
         Component:MyProfile,
+      },
+      {
+        path:'addProduct',
+        Component:AddProduct,
       }
     ]
 
