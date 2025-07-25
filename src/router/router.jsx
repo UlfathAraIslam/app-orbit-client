@@ -11,6 +11,7 @@ import MyProfile from "../pages/Dashboard/MyProfile/MyProfile";
 import AddProduct from "../pages/Dashboard/AddProduct/AddProduct";
 import MyProducts from "../pages/Dashboard/MyProducts/MyProducts";
 import Products from "../pages/Products/Products";
+import UpdateProduct from "../pages/Dashboard/MyProducts/UpdateProduct";
 
 
 export const router = createBrowserRouter([
@@ -59,7 +60,11 @@ export const router = createBrowserRouter([
       {
         path:'myProduct',
         Component:MyProducts,
-      }
+      },
+      {
+      path: "update-product/:id",
+      Component: UpdateProduct,
+    },
     ]
 
   },
