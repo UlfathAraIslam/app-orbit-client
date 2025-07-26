@@ -1,14 +1,23 @@
+import { Navigate, useLocation } from 'react-router';
+import useAuth from '../hooks/useAuth';
 
-import { Navigate } from "react-router";
-import useAuth from "../hooks/useAuth";
+const PrivateRoute = ({ children, role }) => {
+  const { user, loading, role: userRole } = useAuth();
+  const location = useLocation();
 
-const PrivateRoute = ({ children }) => {
-  const { user, loading } = useAuth();
-  if (loading) return <span className="loading loading-spinner loading-xl"></span>;
-  if (!user){
-return <Navigate to="/login" />
+  if (loading) {
+    return <div className="text-center mt-10">Loading...</div>;
   }
-    return children;
+
+  if (!user) {
+    return <Navigate to="/login" state={{ from: location }} replace />;
+  }
+
+  if (role && userRole !== role) {
+    return <Navigate to="/" replace />;
+  }
+
+  return children;
 };
 
 export default PrivateRoute;

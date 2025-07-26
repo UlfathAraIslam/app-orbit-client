@@ -12,6 +12,8 @@ import AddProduct from "../pages/Dashboard/AddProduct/AddProduct";
 import MyProducts from "../pages/Dashboard/MyProducts/MyProducts";
 import Products from "../pages/Products/Products";
 import UpdateProduct from "../pages/Dashboard/MyProducts/UpdateProduct";
+import ProductReviewQueue from "../pages/Dashboard/Moderator/ProductReviewQueue";
+import ReportedContents from "../pages/Dashboard/Moderator/ReportedContents";
 
 
 export const router = createBrowserRouter([
@@ -48,24 +50,58 @@ export const router = createBrowserRouter([
     element:<PrivateRoute>
       <DashboardLayout></DashboardLayout>
     </PrivateRoute>,
-    children:[
-      {
-        path:'myProfile',
-        Component:MyProfile,
-      },
-      {
-        path:'addProduct',
-        Component:AddProduct,
-      },
-      {
-        path:'myProduct',
-        Component:MyProducts,
-      },
-      {
-      path: "update-product/:id",
-      Component: UpdateProduct,
-    },
-    ]
+    children: [
+  // Shared Route - available for all logged-in users
+   {
+    path: 'myProfile',
+    Component: () => (
+      <PrivateRoute>
+        <MyProfile />
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: 'addProduct',
+    Component: () => (
+      <PrivateRoute>
+        <AddProduct />
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: 'myProduct',
+    Component: () => (
+      <PrivateRoute>
+        <MyProducts />
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: 'update-product/:id',
+    Component: () => (
+      <PrivateRoute>
+        <UpdateProduct />
+      </PrivateRoute>
+    ),
+  },
+  // Moderator Routes
+  {
+    path: 'reviewProducts',
+    Component: () => (
+      <PrivateRoute role="moderator">
+        <ProductReviewQueue />
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: 'reportedContents',
+    Component: () => (
+      <PrivateRoute role="moderator">
+        <ReportedContents />
+      </PrivateRoute>
+    ),
+  },
+]
 
   },
   {

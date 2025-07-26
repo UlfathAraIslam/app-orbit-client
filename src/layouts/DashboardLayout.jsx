@@ -112,7 +112,11 @@ const DashboardLayout = () => {
             <li>
               <NavLink to="/dashboard/reviewProducts">
                 <FaTasks className="inline-block mr-2" />
-                Review Products
+                Product Review Queue
+              </NavLink>
+              <NavLink to="/dashboard/reportedContents">
+                <FaTasks className="inline-block mr-2" />
+                Reported Contents
               </NavLink>
             </li>
           )}
