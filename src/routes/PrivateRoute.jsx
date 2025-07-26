@@ -12,6 +12,7 @@ const PrivateRoute = ({ children, role }) => {
 
   const [allowed, setAllowed] = useState(null);
 
+  console.log(role);
   useEffect(() => {
     if (!role) {
       setAllowed(true); // no role required, just must be logged in

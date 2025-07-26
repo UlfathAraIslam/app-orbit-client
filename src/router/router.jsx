@@ -1,4 +1,4 @@
-import {createBrowserRouter} from"react-router";
+import { createBrowserRouter } from "react-router";
 import RootLayout from "../layouts/RootLayout";
 import Home from "../pages/Home/Home/Home";
 import AuthLayout from "../layouts/AuthLayout";
@@ -15,97 +15,111 @@ import UpdateProduct from "../pages/Dashboard/MyProducts/UpdateProduct";
 import ProductReviewQueue from "../pages/Dashboard/Moderator/ProductReviewQueue";
 import ReportedContents from "../pages/Dashboard/Moderator/ReportedContents";
 
-
 export const router = createBrowserRouter([
+  //Root 
   {
     path: "/",
     Component: RootLayout,
     children: [
       {
-        index:true,
-        Component:Home
+        index: true,
+        Component: Home,
       },
       {
-        path:'/products',
-        Component:Products
+        path: "/products",
+        Component: Products,
       },
-    ]
+    ],
   },
+
+  //Authentication
   {
-    path:'/',
+    path: "/",
     Component: AuthLayout,
-    children:[
+    children: [
       {
-        path:'login',
+        path: "login",
         Component: Login,
       },
       {
-        path:'register',
+        path: "register",
         Component: Register,
-      }
-    ]
+      },
+    ],
   },
+  
+  //Dashboard
   {
-    path:'/dashboard',
-    element:<PrivateRoute>
-      <DashboardLayout></DashboardLayout>
-    </PrivateRoute>,
+    path: "/dashboard",
+    element: (
+      <PrivateRoute>
+        <DashboardLayout></DashboardLayout>
+      </PrivateRoute>
+    ),
     children: [
-  // Shared Route - available for all logged-in users
-   {
-    path: 'myProfile',
-    Component: () => (
-      <PrivateRoute>
-        <MyProfile />
-      </PrivateRoute>
-    ),
+      // Shared Route - available for all logged-in users
+      {
+        path: "myProfile",
+        Component: () => (
+          <PrivateRoute>
+            <MyProfile />
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: "addProduct",
+        Component: () => (
+          <PrivateRoute>
+            <AddProduct />
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: "myProduct",
+        Component: () => (
+          <PrivateRoute>
+            <MyProducts />
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: "update-product/:id",
+        Component: () => (
+          <PrivateRoute>
+            <UpdateProduct />
+          </PrivateRoute>
+        ),
+      },
+      // Moderator Routes
+      {
+        path: "reviewProducts",
+        Component: () => (
+          <PrivateRoute role="moderator">
+            <ProductReviewQueue />
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: "reportedContents",
+        Component: () => (
+          <PrivateRoute role="moderator">
+            <ReportedContents />
+          </PrivateRoute>
+        ),
+      },
+      //admin role
+      {
+        path: "manageUsers",
+        Component: () => (
+          <PrivateRoute role="admin">
+            <ReportedContents />
+          </PrivateRoute>
+        ),
+      },
+    ],
   },
   {
-    path: 'addProduct',
-    Component: () => (
-      <PrivateRoute>
-        <AddProduct />
-      </PrivateRoute>
-    ),
-  },
-  {
-    path: 'myProduct',
-    Component: () => (
-      <PrivateRoute>
-        <MyProducts />
-      </PrivateRoute>
-    ),
-  },
-  {
-    path: 'update-product/:id',
-    Component: () => (
-      <PrivateRoute>
-        <UpdateProduct />
-      </PrivateRoute>
-    ),
-  },
-  // Moderator Routes
-  {
-    path: 'reviewProducts',
-    Component: () => (
-      <PrivateRoute role="moderator">
-        <ProductReviewQueue />
-      </PrivateRoute>
-    ),
-  },
-  {
-    path: 'reportedContents',
-    Component: () => (
-      <PrivateRoute role="moderator">
-        <ReportedContents />
-      </PrivateRoute>
-    ),
-  },
-]
-
-  },
-  {
-    path:'*',
+    path: "*",
     Component: Error,
-  }
+  },
 ]);
