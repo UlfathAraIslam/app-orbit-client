@@ -9,39 +9,19 @@ import {
   FaUsersCog,
   FaTasks
 } from 'react-icons/fa';
-import { useQuery } from '@tanstack/react-query';
-import useAxiosSecure from '../hooks/useAxiosSecure';
-import useAuth from '../hooks/useAuth'; // <-- Needed to get current user
+import useAuth from '../hooks/useAuth';
+import useUserRole from '../hooks/useUserRole';
 
 const DashboardLayout = () => {
-  const axiosSecure = useAxiosSecure();
+  // eslint-disable-next-line no-unused-vars
   const { user, loading: authLoading } = useAuth();
+  const { role: roleData, roleLoading } = useUserRole();
+  console.log(roleData);
 
-  const {
-    data: roleData = 'user',
-    isPending,
-    isError,
-  } = useQuery({
-    queryKey: ['userRole', user?.email],
-    enabled: !!user?.email && !authLoading,
-    queryFn: async () => {
-      const res = await axiosSecure.get(`/users/${user.email}/role`);
-      return res.data?.role;
-    }
-  });
-
-  if (authLoading || isPending) {
+  if (authLoading || roleLoading) {
     return (
       <div className="flex justify-center items-center min-h-screen">
         <span className="loading loading-spinner loading-lg"></span>
-      </div>
-    );
-  }
-
-  if (isError) {
-    return (
-      <div className="flex justify-center items-center min-h-screen">
-        <p className="text-red-500">Failed to load role data.</p>
       </div>
     );
   }

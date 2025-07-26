@@ -14,7 +14,7 @@ const ProductCard = ({ product, refetch }) => {
     if (!user) return navigate("/login");
 
     try {
-      const res = await axios.post("http://localhost:5000/vote", {
+      const res = await axios.post("https://app-orbit-server-pi.vercel.app/vote", {
         productId: product._id,
         userEmail: user.email,
       });

@@ -7,7 +7,7 @@ const FeaturedProducts = () => {
   const [products, setProducts] = useState([]);
 
   const fetchFeatured = async () => {
-    const res = await axios.get("http://localhost:5000/featured-products");
+    const res = await axios.get("https://app-orbit-server-pi.vercel.app/featured-products");
     setProducts(res.data);
   };
 

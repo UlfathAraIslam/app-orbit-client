@@ -9,7 +9,7 @@ const TrendingProducts = () => {
   const navigate = useNavigate();
 
   const fetchTrending = async () => {
-    const res = await axios.get("http://localhost:5000/trending-products");
+    const res = await axios.get("https://app-orbit-server-pi.vercel.app/trending-products");
     setProducts(res.data);
   };
 

@@ -22,10 +22,11 @@ const AuthProvider = ({ children }) => {
   const saveUserToBackend = async (user) => {
     try {
       // Adjust the URL to your backend API
-      await axios.put('http://localhost:5000/users', {
+      await axios.put('https://app-orbit-server-pi.vercel.app/users', {
         email: user.email,
         name: user.displayName || 'No Name',
         photoURL: user.photoURL || '',
+        role: 'user', // ✅ Default role
       });
     } catch (error) {
       console.error('Failed to save user to backend:', error);
@@ -47,7 +48,6 @@ const AuthProvider = ({ children }) => {
     return () => unsubscribe();
   }, []);
 
-  // ... rest unchanged
   const createUser = (email, password) => {
     setLoading(true);
     return createUserWithEmailAndPassword(auth, email, password);
