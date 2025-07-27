@@ -98,7 +98,7 @@ const ProductDetails = () => {
 
       {/* Tags */}
       <div className="flex flex-wrap gap-2 mt-2">
-        {product.tags?.map((tag, i) => (
+        {Array.isArray(product.tags) && product.tags.map((tag, i) => (
           <span key={i} className="border text-sm px-2 py-1 rounded">{tag}</span>
         ))}
       </div>
