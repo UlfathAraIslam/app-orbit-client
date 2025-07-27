@@ -7,15 +7,17 @@ const ManageUsers = () => {
   const [users, setUsers] = useState([]);
 
   useEffect(() => {
-    axios.get("/users").then(res => {
+    axios.get("/users").then((res) => {
       setUsers(res.data);
     });
   }, [axios]);
 
-  const handleMakeModerator = async (userId) => {
+  const handleMakeModerator = async (userEmail) => {
     try {
-      const res = await axios.patch(`/users/moderator/${userId}`);
-      if (res.data.modifiedCount > 0) {
+      const res = await axios.patch(`/users/${userEmail}/role`, {
+        role: "moderator",
+      });
+      if (res.data.message) {
         Swal.fire("Success!", "User promoted to Moderator.", "success");
         refetchUsers();
       }
@@ -24,10 +26,12 @@ const ManageUsers = () => {
     }
   };
 
-  const handleMakeAdmin = async (userId) => {
+  const handleMakeAdmin = async (userEmail) => {
     try {
-      const res = await axios.patch(`/users/admin/${userId}`);
-      if (res.data.modifiedCount > 0) {
+      const res = await axios.patch(`/users/${userEmail}/role`, {
+        role: "admin",
+      });
+      if (res.data.message) {
         Swal.fire("Success!", "User promoted to Admin.", "success");
         refetchUsers();
       }
@@ -37,7 +41,7 @@ const ManageUsers = () => {
   };
 
   const refetchUsers = () => {
-    axios.get("/users").then(res => {
+    axios.get("/users").then((res) => {
       setUsers(res.data);
     });
   };
@@ -66,16 +70,18 @@ const ManageUsers = () => {
                 <td>{user.role}</td>
                 <td>
                   <button
-                    onClick={() => handleMakeModerator(user._id)}
+                    onClick={() => handleMakeModerator(user.email)}
                     className="btn btn-sm btn-outline btn-primary"
-                    disabled={user.role === "moderator" || user.role === "admin"}
+                    disabled={
+                      user.role === "moderator" || user.role === "admin"
+                    }
                   >
                     Make Moderator
                   </button>
                 </td>
                 <td>
                   <button
-                    onClick={() => handleMakeAdmin(user._id)}
+                    onClick={() => handleMakeAdmin(user.email)}
                     className="btn btn-sm btn-outline btn-secondary"
                     disabled={user.role === "admin"}
                   >
