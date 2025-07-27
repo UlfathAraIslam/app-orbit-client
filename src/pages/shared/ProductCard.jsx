@@ -1,9 +1,9 @@
 /* eslint-disable no-unused-vars */
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { FaThumbsUp } from "react-icons/fa";
 import Swal from "sweetalert2";
 import axios from "axios";
-import useAuth from "../../../hooks/useAuth";
+import useAuth from "../../hooks/useAuth";
 import { useState } from "react";
 
 const ProductCard = ({ product, refetch }) => {
@@ -12,43 +12,42 @@ const ProductCard = ({ product, refetch }) => {
   const [isVoting, setIsVoting] = useState(false);
 
   const handleVote = async () => {
-  if (!user) {
-    localStorage.setItem("intendedVoteProductId", product._id);
-    Swal.fire({
-      title: "Login Required",
-      text: "Please log in to upvote this product.",
-      icon: "info",
-      confirmButtonText: "Go to Login",
-    }).then(() => {
-      navigate("/login");
-    });
-    return;
-  }
-
-  try {
-    setIsVoting(true);
-    const res = await axios.post(
-      `https://app-orbit-server-pi.vercel.app/vote`,
-      {
-        productId: product._id,
-        userEmail: user.email,
-      }
-    );
-
-    if (res.data?.success) {
-      Swal.fire("Upvoted!", "Your vote has been counted.", "success");
-      localStorage.removeItem("intendedVoteProductId");
-      refetch();
-    } else {
-      Swal.fire("Oops", res.data?.message || "Already voted", "warning");
+    if (!user) {
+      localStorage.setItem("intendedVoteProductId", product._id);
+      Swal.fire({
+        title: "Login Required",
+        text: "Please log in to upvote this product.",
+        icon: "info",
+        confirmButtonText: "Go to Login",
+      }).then(() => {
+        navigate("/login");
+      });
+      return;
     }
-  } catch (error) {
-    Swal.fire("Error", "Something went wrong", "error");
-  } finally {
-    setIsVoting(false);
-  }
-};
 
+    try {
+      setIsVoting(true);
+      const res = await axios.post(
+        `https://app-orbit-server-pi.vercel.app/vote`,
+        {
+          productId: product._id,
+          userEmail: user.email,
+        }
+      );
+
+      if (res.data?.success) {
+        Swal.fire("Upvoted!", "Your vote has been counted.", "success");
+        localStorage.removeItem("intendedVoteProductId");
+        refetch();
+      } else {
+        Swal.fire("Oops", res.data?.message || "Already voted", "warning");
+      }
+    } catch (error) {
+      Swal.fire("Error", "Something went wrong", "error");
+    } finally {
+      setIsVoting(false);
+    }
+  };
 
   const isOwner = user?.email === product.ownerEmail;
   const alreadyVoted = product.votedUsers?.includes(user?.email);
@@ -61,12 +60,11 @@ const ProductCard = ({ product, refetch }) => {
         className="rounded mb-4 h-40 object-cover w-full cursor-pointer"
         onClick={() => navigate(`/product/${product._id}`)}
       />
-      <h3
-        className="text-lg font-bold cursor-pointer hover:underline text-blue-600 dark:text-blue-300"
-        onClick={() => navigate(`/product/${product._id}`)}
-      >
-        {product.name}
-      </h3>
+      <Link to={`/products/${product._id}`}>
+        <h2 className="text-xl font-semibold text-blue-600 hover:underline cursor-pointer">
+          {product.name}
+        </h2>
+      </Link>
       <div className="flex gap-2 my-2 flex-wrap">
         {Array.isArray(product.tags) &&
           product.tags.map((tag, i) => (

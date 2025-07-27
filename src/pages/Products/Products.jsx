@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 
 import useAxios from "../../hooks/useAxios";
-import ProductCard from "../Home/Home/ProductCard";
+import ProductCard from "../shared/ProductCard";
 
 const Products = () => {
   const axios = useAxios();

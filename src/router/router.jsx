@@ -15,6 +15,7 @@ import UpdateProduct from "../pages/Dashboard/MyProducts/UpdateProduct";
 import ProductReviewQueue from "../pages/Dashboard/Moderator/ProductReviewQueue";
 import ReportedContents from "../pages/Dashboard/Moderator/ReportedContents";
 import ManageUsers from "../pages/Dashboard/Admin/ManageUsers";
+import ProductDetails from "../pages/shared/ProductDetails";
 
 export const router = createBrowserRouter([
   //Root 
@@ -29,6 +30,10 @@ export const router = createBrowserRouter([
       {
         path: "/products",
         Component: Products,
+      },
+      {
+        path: "/products/:id",
+        Component: ProductDetails,
       },
     ],
   },

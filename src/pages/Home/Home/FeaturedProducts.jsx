@@ -1,7 +1,7 @@
 // pages/FeaturedProducts.jsx
 import { useEffect, useState } from 'react';
 import axios from 'axios';
-import ProductCard from './ProductCard';
+import ProductCard from '../../shared/ProductCard';
 
 const FeaturedProducts = () => {
   const [products, setProducts] = useState([]);

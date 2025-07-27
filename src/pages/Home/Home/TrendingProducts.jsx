@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router';
-import ProductCard from './ProductCard';
+import ProductCard from '../../shared/ProductCard';
 
 const TrendingProducts = () => {
   const [products, setProducts] = useState([]);
