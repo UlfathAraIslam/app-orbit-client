@@ -31,17 +31,24 @@ const ProductDetails = () => {
   }, [id]);
 
   const handleUpvote = () => {
-    if (!user) return navigate("/login");
-    axios.patch(`/products/upvote/${id}`)
-      .then(() => {
-        setProduct(prev => ({ ...prev, upvotes: (prev.upvotes || 0) + 1 }));
-      })
-      .catch(err => console.error(err));
-  };
+  if (!user) return navigate("/login");
+
+  axios.post("/vote", {
+    productId: id,
+    userEmail: user.email,
+  })
+    .then(() => {
+      setProduct(prev => ({ ...prev, votes: (prev.votes || 0) + 1 }));
+    })
+    .catch(err => {
+      Swal.fire("Error", err.response?.data?.message || err.message, "error");
+    });
+};
+
 
   const handleReport = () => {
     if (!user) return navigate("/login");
-    axios.post(`https://app-orbit-server-pi.vercel.app/products/report`, {
+    axios.post(`/reports`, {
       productId: id,
       userEmail: user.email,
     })
@@ -82,7 +89,7 @@ const ProductDetails = () => {
       <p>{product.description}</p>
       <div className="flex gap-4 items-center mt-4">
         <button onClick={handleUpvote} className="flex items-center gap-1 px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
-          <FaThumbsUp /> {product.upvotes || 0}
+          <FaThumbsUp /> {product.votes || 0}
         </button>
         <button onClick={handleReport} className="px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700">
           Report
