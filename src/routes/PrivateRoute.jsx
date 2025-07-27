@@ -1,33 +1,13 @@
 import { Navigate, useLocation } from "react-router";
-
-import { useEffect, useState } from "react";
-import useAxios from "../hooks/useAxios";
 import useAuth from "../hooks/useAuth";
-
+import useUserRole from "../hooks/useUserRole";
 
 const PrivateRoute = ({ children, role }) => {
   const location = useLocation();
-  const { user, loading } = useAuth();
-  const axios = useAxios();
+  const { user, loading: authLoading } = useAuth();
+  const { role: userRole, roleLoading } = useUserRole();
 
-  const [allowed, setAllowed] = useState(null);
-
-  console.log(role);
-  useEffect(() => {
-    if (!role) {
-      setAllowed(true); // no role required, just must be logged in
-      return;
-    }
-
-    if (user?.email) {
-      axios.get(`/users/${user.email}/role`).then(res => {
-        const userRole = res.data?.role;
-        setAllowed(userRole === role || userRole === "admin");
-      });
-    }
-  }, [user, role, axios]);
-
-  if (loading || allowed === null) {
+  if (authLoading || roleLoading) {
     return <div className="text-center p-10 font-semibold">Loading...</div>;
   }
 
@@ -35,7 +15,8 @@ const PrivateRoute = ({ children, role }) => {
     return <Navigate to="/login" state={{ from: location }} replace />;
   }
 
-  if (role && !allowed) {
+  if (role && userRole !== role && userRole !== "admin") {
+    // If route requires a role, but user role doesn't match and user is not admin, redirect
     return <Navigate to="/" replace />;
   }
 
