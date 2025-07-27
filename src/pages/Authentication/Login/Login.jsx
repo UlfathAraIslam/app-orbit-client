@@ -6,14 +6,14 @@ import { AuthContext } from "../../../contexts/AuthContext/AuthContext";
 
 
 const Login = () => {
-  const { loginUser, googleLogin } = useContext(AuthContext);
+  const { login, googleLogin } = useContext(AuthContext);
   const navigate = useNavigate();
 const location = useLocation();
 const from = location.state?.from?.pathname || "/";
   const { register, handleSubmit, formState: { errors } } = useForm();
 
   const onSubmit = (data) => {
-    loginUser(data.email, data.password)
+    login(data.email, data.password)
     .then(() => navigate(from, { replace: true }));
   };
 
