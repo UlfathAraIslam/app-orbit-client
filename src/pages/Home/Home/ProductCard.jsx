@@ -1,43 +1,65 @@
-// components/ProductCard.jsx
+/* eslint-disable no-unused-vars */
 import { useNavigate } from "react-router";
-import { FaArrowUp } from "react-icons/fa";
+import { FaThumbsUp } from "react-icons/fa";
 import Swal from "sweetalert2";
-
 import axios from "axios";
 import useAuth from "../../../hooks/useAuth";
+import { useState } from "react";
 
 const ProductCard = ({ product, refetch }) => {
   const { user } = useAuth();
   const navigate = useNavigate();
+  const [isVoting, setIsVoting] = useState(false);
 
   const handleVote = async () => {
-    if (!user) return navigate("/login");
+  if (!user) {
+    localStorage.setItem("intendedVoteProductId", product._id);
+    Swal.fire({
+      title: "Login Required",
+      text: "Please log in to upvote this product.",
+      icon: "info",
+      confirmButtonText: "Go to Login",
+    }).then(() => {
+      navigate("/login");
+    });
+    return;
+  }
 
-    try {
-      const res = await axios.post("https://app-orbit-server-pi.vercel.app/vote", {
+  try {
+    setIsVoting(true);
+    const res = await axios.post(
+      `https://app-orbit-server-pi.vercel.app/vote`,
+      {
         productId: product._id,
         userEmail: user.email,
-      });
-
-      if (res.data?.success) {
-        Swal.fire("Voted!", "Thanks for voting!", "success");
-        refetch();
       }
-    } catch (error) {
-      Swal.fire(
-        "Oops!",
-        error.response?.data?.message || "Vote failed",
-        "error"
-      );
+    );
+
+    if (res.data?.success) {
+      Swal.fire("Upvoted!", "Your vote has been counted.", "success");
+      localStorage.removeItem("intendedVoteProductId");
+      refetch();
+    } else {
+      Swal.fire("Oops", res.data?.message || "Already voted", "warning");
     }
-  };
+  } catch (error) {
+    Swal.fire("Error", "Something went wrong", "error");
+  } finally {
+    setIsVoting(false);
+  }
+};
+
+
+  const isOwner = user?.email === product.ownerEmail;
+  const alreadyVoted = product.votedUsers?.includes(user?.email);
 
   return (
     <div className="border rounded-xl p-4 shadow hover:shadow-lg transition-all bg-white dark:bg-gray-800">
       <img
         src={product.image}
         alt={product.name}
-        className="rounded mb-4 h-40 object-cover w-full"
+        className="rounded mb-4 h-40 object-cover w-full cursor-pointer"
+        onClick={() => navigate(`/product/${product._id}`)}
       />
       <h3
         className="text-lg font-bold cursor-pointer hover:underline text-blue-600 dark:text-blue-300"
@@ -57,16 +79,23 @@ const ProductCard = ({ product, refetch }) => {
           ))}
       </div>
       <button
-        disabled={
-          !user ||
-          user?.email === product.ownerEmail ||
-          product.votedUsers?.includes(user.email)
-        }
         onClick={handleVote}
-        className="mt-2 bg-blue-500 hover:bg-blue-600 disabled:bg-gray-400 text-white px-4 py-2 rounded flex items-center gap-2"
+        disabled={isVoting || isOwner || alreadyVoted}
+        className={`mt-2 flex items-center gap-2 px-4 py-2 rounded text-white ${
+          isVoting || isOwner || alreadyVoted
+            ? "bg-gray-400 cursor-not-allowed"
+            : "bg-blue-500 hover:bg-blue-600"
+        }`}
+        title={
+          isOwner
+            ? "You can't vote for your own product"
+            : alreadyVoted
+            ? "You already voted"
+            : ""
+        }
       >
-        <FaArrowUp />
-        {product.votes}
+        <FaThumbsUp />
+        {product.votes ?? 0}
       </button>
     </div>
   );
