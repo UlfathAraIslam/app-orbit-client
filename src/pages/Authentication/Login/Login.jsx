@@ -1,21 +1,25 @@
 // src/pages/Login.jsx
 import { useForm } from "react-hook-form";
 import { useContext } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { AuthContext } from "../../../contexts/AuthContext/AuthContext";
 
 
 const Login = () => {
   const { loginUser, googleLogin } = useContext(AuthContext);
   const navigate = useNavigate();
+const location = useLocation();
+const from = location.state?.from?.pathname || "/";
   const { register, handleSubmit, formState: { errors } } = useForm();
 
   const onSubmit = (data) => {
-    loginUser(data.email, data.password).then(() => navigate("/"));
+    loginUser(data.email, data.password)
+    .then(() => navigate(from, { replace: true }));
   };
 
   const handleGoogleLogin = () => {
-    googleLogin().then(() => navigate("/"));
+    googleLogin()
+    .then(() => navigate(from, { replace: true }));
   };
 
   return (

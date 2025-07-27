@@ -33,7 +33,11 @@ export const router = createBrowserRouter([
       },
       {
         path: "/products/:id",
-        Component: ProductDetails,
+        element: (
+          <PrivateRoute>
+            <ProductDetails/>
+          </PrivateRoute>
+        )
       },
     ],
   },
