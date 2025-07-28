@@ -14,7 +14,7 @@ const Banner = () => {
           Software, Games, and Mobile Apps. Share your innovations or discover the next big thing!
         </p>
         <Link to="/products">
-          <button className="bg-pink-600 hover:bg-pink-700 px-6 py-3 text-lg font-semibold rounded-md shadow-md flex items-center gap-2 transition duration-300">
+          <button className="bg-blue-700 px-6 py-3 text-lg font-semibold rounded-md shadow-md flex items-center gap-2 transition duration-300">
             <FaRocket /> Explore Products
           </button>
         </Link>
