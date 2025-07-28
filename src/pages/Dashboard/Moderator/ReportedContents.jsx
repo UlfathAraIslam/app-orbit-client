@@ -1,7 +1,8 @@
-// src/pages/ModeratorDashboard/ReportedContents.jsx
+/* eslint-disable react-hooks/exhaustive-deps */
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import useAxios from '../../../hooks/useAxios';
+import { FaEye, FaTrash } from 'react-icons/fa';
 
 const ReportedContents = () => {
   const axiosSecure = useAxios();
@@ -12,7 +13,6 @@ const ReportedContents = () => {
       .then(res => {
         setReports(res.data);
       });
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handleDelete = (id) => {
@@ -23,29 +23,51 @@ const ReportedContents = () => {
   };
 
   return (
-    <div>
-      <h2 className="text-2xl font-bold mb-4">Reported Products</h2>
-      <table className="w-full">
-        <thead>
-          <tr>
-            <th>Product Name</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          {reports.map(report => (
-            <tr key={report._id}>
-              <td>{report.name}</td>
-              <td className="space-x-2">
-                <Link to={`/product/${report._id}`}>
-                  <button className="btn btn-sm">View</button>
-                </Link>
-                <button onClick={() => handleDelete(report._id)} className="btn btn-sm btn-error">Delete</button>
-              </td>
+    <div className="p-6">
+      <h2 className="text-3xl font-semibold mb-6 text-center">🛑 Reported Products</h2>
+      <div className="overflow-x-auto bg-base-100 shadow-lg rounded-lg">
+        <table className="table w-full">
+          <thead className="bg-base-200 text-base-content">
+            <tr>
+              <th>#</th>
+              <th>Product Name</th>
+              <th>Owner Email</th>
+              <th>Reported Tags</th>
+              <th>Actions</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {reports.map((report, index) => (
+              <tr key={report._id}>
+                <td>{index + 1}</td>
+                <td className="font-medium">{report.name}</td>
+                <td className="text-sm">{report.ownerEmail}</td>
+                <td>{Array.isArray(report.tags) ? report.tags.join(', ') : 'N/A'}</td>
+                <td className="space-x-2">
+                  <Link to={`/products/${report._id}`}>
+                    <button className="btn btn-sm btn-info">
+                      <FaEye className="mr-1" /> View
+                    </button>
+                  </Link>
+                  <button
+                    onClick={() => handleDelete(report._id)}
+                    className="btn btn-sm btn-error"
+                  >
+                    <FaTrash className="mr-1" /> Delete
+                  </button>
+                </td>
+              </tr>
+            ))}
+            {reports.length === 0 && (
+              <tr>
+                <td colSpan="5" className="text-center text-gray-500 py-4">
+                  No reported products found.
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 };
