@@ -30,7 +30,7 @@ const AddProduct = () => {
         text: "Your product has been submitted and is pending approval.",
         confirmButtonText: "OK",
       }).then(() => {
-        navigate("/dashboard/my-products");
+        navigate("/dashboard/myProduct");
       });
     } else {
       Swal.fire({

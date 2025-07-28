@@ -23,7 +23,7 @@ const Banner = () => {
       {/* Image Section */}
       <div className="w-full md:w-1/2 flex justify-center">
         <img
-          src="https://cdn.dribbble.com/users/1059583/screenshots/14024589/media/5d48fdcddc13c2325c622e6f35f68a03.gif"
+          src="https://plus.unsplash.com/premium_photo-1725907643560-8d2dc0124337?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8YWklMjBhZ2VudHxlbnwwfHwwfHx8MA%3D%3D"
           alt="Tech Launch"
           className="w-full max-w-md rounded-xl shadow-lg"
         />
