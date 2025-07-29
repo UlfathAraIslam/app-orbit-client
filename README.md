@@ -1,12 +1,43 @@
-# React + Vite
+# AppOrbit - Tech Product Showcase Platform
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Purpose:**  
+AppOrbit is a MERN-stack-based platform where users can post, discover, and interact with the latest tech products. It supports role-based access for users, moderators, and admins.
 
-Currently, two official plugins are available:
+**Live URL:**  
+[https://apporbit.web.app](https://apporbit.web.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Key Features
 
-## Expanding the ESLint configuration
+- **User-Friendly Product Submission:**  
+  Registered users can submit tech products with images, tags, and links. Moderators review submissions before publishing.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **Role-Based Dashboard Access:**  
+  Separate dashboards for Users, Moderators (for reviewing/reported content), and Admins (for managing users).
+
+- **Interactive Voting & Featured Section:**  
+  Users can upvote products. Moderators can mark trending/featured products to highlight innovation.
+
+## Tech Stack & Packages
+
+- **Frontend:** React, Tailwind CSS, DaisyUI, React Router
+- **Authentication:** Firebase Auth
+- **State/Data Handling:** React Hook Form, Axios, React Query, Moment.js
+- **Backend:** Express, MongoDB
+
+## Future Improvements
+
+- **Admin Pie Chart for Statistics
+- **Add a pie chart to display total products (pending, accepted), reviews, and users count.
+
+- **Full Coupon System
+- **Add/edit/delete coupons with full database integration. Display in a styled carousel below Trending Products.
+
+- **Search & Pagination
+- **Add backend-based product search by tags and implement pagination (6 cards per page) on the Products page.
+
+
+## Installation
+
+```bash
+npm install
+npm run dev
