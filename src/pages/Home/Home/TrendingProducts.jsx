@@ -19,7 +19,7 @@ const TrendingProducts = () => {
 
   return (
     <section className="my-12 px-4 md:px-20">
-      <h2 className="text-2xl font-bold mb-6 text-center">🔥 Trending Products</h2>
+      <h2 className="text-2xl font-bold mb-6 text-center">Trending Products</h2>
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {products.map(product => (
           <ProductCard key={product._id} product={product} refetch={fetchTrending} />

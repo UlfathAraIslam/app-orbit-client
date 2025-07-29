@@ -2,6 +2,7 @@ import React from 'react';
 import Banner from './Banner';
 import FeaturedProducts from './FeaturedProducts';
 import TrendingProducts from './TrendingProducts';
+import Coupons from '../../Dashboard/Admin/Coupon/Coupons';
 
 const Home = () => {
     return (
@@ -9,6 +10,7 @@ const Home = () => {
             <Banner/>
             <FeaturedProducts/>
             <TrendingProducts/>
+            <Coupons/>
         </div>
     );
 };

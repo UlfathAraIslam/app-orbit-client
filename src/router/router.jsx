@@ -17,6 +17,7 @@ import ReportedContents from "../pages/Dashboard/Moderator/ReportedContents";
 import ManageUsers from "../pages/Dashboard/Admin/ManageUsers";
 import ProductDetails from "../pages/shared/ProductDetails";
 import Statistics from "../pages/Dashboard/Admin/Statistics";
+import ManageCoupons from "../pages/Dashboard/Admin/Coupon/ManageCoupons";
 
 export const router = createBrowserRouter([
   //Root 
@@ -119,6 +120,7 @@ export const router = createBrowserRouter([
         ),
       },
       //admin role
+      //manageUsers
       {
         path: "manageUsers",
         Component: () => (
@@ -127,6 +129,16 @@ export const router = createBrowserRouter([
           </PrivateRoute>
         ),
       },
+            // manageCoupon
+      {
+        path: "manageCoupon",
+        Component: () => (
+          <PrivateRoute role="admin">
+            <ManageCoupons/>
+          </PrivateRoute>
+        ),
+      },
+      //statistics
       {
         path: "statistics",
         Component: () => (

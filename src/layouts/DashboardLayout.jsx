@@ -110,6 +110,12 @@ const DashboardLayout = () => {
                 </NavLink>
               </li>
               <li>
+                <NavLink to="/dashboard/manageCoupon">
+                  <FaUsersCog className="inline-block mr-2" />
+                  Manage Coupon
+                </NavLink>
+              </li>
+              <li>
                 <NavLink to="/dashboard/statistics">
                   <FaUsersCog className="inline-block mr-2" />
                   Statistics
