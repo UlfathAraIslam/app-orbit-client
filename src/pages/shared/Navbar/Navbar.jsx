@@ -1,21 +1,24 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { NavLink, Link } from "react-router";
-
 import { FaUserCircle } from "react-icons/fa";
+import { BsSun, BsMoon } from "react-icons/bs";
 import useAuth from "../../../hooks/useAuth";
-
 
 const Navbar = () => {
   const { user, logout } = useAuth();
+  const [theme, setTheme] = useState(localStorage.getItem("theme") || "light");
+
+  useEffect(() => {
+    document.querySelector("html").setAttribute("data-theme", theme);
+    localStorage.setItem("theme", theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme(theme === "light" ? "dark" : "light");
+  };
 
   const handleLogout = () => {
-    logout()
-      .then(() => {
-        // successfully logged out
-      })
-      .catch((error) => {
-        console.error(error);
-      });
+    logout().catch((error) => console.error(error));
   };
 
   const navItems = (
@@ -30,8 +33,9 @@ const Navbar = () => {
       <div className="navbar-start">
         <div className="dropdown">
           <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none"
-              viewBox="0 0 24 24" stroke="currentColor">
+            <svg xmlns="http://www.w3.org/2000/svg"
+              className="h-5 w-5" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round"
                 strokeWidth="2" d="M4 6h16M4 12h8m-8 6h16" />
             </svg>
@@ -50,11 +54,16 @@ const Navbar = () => {
         </ul>
       </div>
 
-      <div className="navbar-end">
+      <div className="navbar-end gap-2">
+        {/* Theme Toggle Button */}
+        <button onClick={toggleTheme} className="btn btn-sm btn-ghost text-xl">
+          {theme === "light" ? <BsMoon /> : <BsSun />}
+        </button>
+
         {!user ? (
           <>
-          <Link to="/login" className="btn">Login</Link>
-          <Link to="/register" className="btn">Register</Link>
+            <Link to="/login" className="btn btn-sm">Login</Link>
+            <Link to="/register" className="btn btn-sm">Register</Link>
           </>
         ) : (
           <div className="dropdown dropdown-end">
