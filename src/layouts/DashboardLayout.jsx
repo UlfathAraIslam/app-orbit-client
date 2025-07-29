@@ -109,6 +109,12 @@ const DashboardLayout = () => {
                   Manage Users
                 </NavLink>
               </li>
+              <li>
+                <NavLink to="/dashboard/statistics">
+                  <FaUsersCog className="inline-block mr-2" />
+                  Statistics
+                </NavLink>
+              </li>
             </>
           )}
         </ul>

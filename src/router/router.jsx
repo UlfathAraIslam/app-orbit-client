@@ -16,6 +16,7 @@ import ProductReviewQueue from "../pages/Dashboard/Moderator/ProductReviewQueue"
 import ReportedContents from "../pages/Dashboard/Moderator/ReportedContents";
 import ManageUsers from "../pages/Dashboard/Admin/ManageUsers";
 import ProductDetails from "../pages/shared/ProductDetails";
+import Statistics from "../pages/Dashboard/Admin/Statistics";
 
 export const router = createBrowserRouter([
   //Root 
@@ -123,6 +124,14 @@ export const router = createBrowserRouter([
         Component: () => (
           <PrivateRoute role="admin">
             <ManageUsers />
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: "statistics",
+        Component: () => (
+          <PrivateRoute role="admin">
+            <Statistics/>
           </PrivateRoute>
         ),
       },
